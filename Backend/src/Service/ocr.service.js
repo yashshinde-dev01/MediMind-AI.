@@ -44,9 +44,19 @@ async function extractTextFromImage(imageBuffer) {
 
         const worker = await getWorker();
 
+        // Perform OCR recognition
         const { data } = await worker.recognize(imageBuffer);
 
-        return data.text.trim();
+        // OCR diagnostic logs
+        console.log("[OCR] Recognition completed");
+        console.log(
+            "[OCR] Extracted text length:",
+            data.text.trim().length
+        );
+
+        const extractedText = data.text.trim();
+
+        return extractedText;
 
     } catch (error) {
         console.error("Tesseract OCR Error:", error);
