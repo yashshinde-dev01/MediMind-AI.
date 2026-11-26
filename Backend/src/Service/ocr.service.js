@@ -1,10 +1,35 @@
 
+const fs = require("fs");
+const path = require("path");
 const { createWorker } = require("tesseract.js");
 
 let workerPromise;
 
+function checkTesseractFiles() {
+    const coreEntry = require.resolve("tesseract.js-core");
+    const coreDir = path.dirname(coreEntry);
+
+    console.log("[OCR] Core entry:", coreEntry);
+    console.log("[OCR] Core directory:", coreDir);
+
+    console.log(
+        "[OCR] Relaxed SIMD JS exists:",
+        fs.existsSync(
+            path.join(coreDir, "tesseract-core-relaxedsimd.js")
+        )
+    );
+
+    console.log(
+        "[OCR] Relaxed SIMD WASM exists:",
+        fs.existsSync(
+            path.join(coreDir, "tesseract-core-relaxedsimd.wasm")
+        )
+    );
+}
+
 async function getWorker() {
     if (!workerPromise) {
+        checkTesseractFiles();
         workerPromise = createWorker("eng");
     }
 
@@ -21,9 +46,7 @@ async function extractTextFromImage(imageBuffer) {
 
         const { data } = await worker.recognize(imageBuffer);
 
-        const extractedText = data.text.trim();
-
-        return extractedText;
+        return data.text.trim();
 
     } catch (error) {
         console.error("Tesseract OCR Error:", error);
