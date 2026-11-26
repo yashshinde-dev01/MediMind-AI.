@@ -2,11 +2,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "**/*.js": {
-      "includeFiles": [
-        "node_modules/tesseract.js-core/**/*",
-        "node_modules/tesseract.js/**/*"
-      ]
+    "server.js": {
+      "includeFiles": "node_modules/tesseract.js-core/**/*"
     }
   }
 }
