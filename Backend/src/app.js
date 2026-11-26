@@ -16,7 +16,8 @@ const app = express();
 const allowedOrigins = [
     "http://localhost:5173",
     "http://localhost:5174",
-     "https://medi-mind-ai-x3r1.vercel.app"
+     "https://medi-mind-ai-x3r1.vercel.app",
+     "https://medi-mind-ai-qa3t.vercel.app"
 ];
 
 app.use(cors({
